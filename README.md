@@ -1,3 +1,3 @@
-# cupla-focal
-CSC1019 Assignment 2: Cúpla Focal, daily Irish puzzle games website prototype
+# cupla-ceist
+CSC1019 Assignment 2: Cúpla Ceist, daily Irish puzzle games website prototype
 
