@@ -1,0 +1,258 @@
+[
+  {
+    "name": "Antrim",
+    "irish": "Aontroim",
+    "province": "Ulster",
+    "lat": 54.86,
+    "lon": -6.28,
+    "outline": "images/counties/antrim.svg"
+  },
+  {
+    "name": "Armagh",
+    "irish": "Ard Mhacha",
+    "province": "Ulster",
+    "lat": 54.3,
+    "lon": -6.62,
+    "outline": "images/counties/armagh.svg"
+  },
+  {
+    "name": "Carlow",
+    "irish": "Ceatharlach",
+    "province": "Leinster",
+    "lat": 52.72,
+    "lon": -6.82,
+    "outline": "images/counties/carlow.svg"
+  },
+  {
+    "name": "Cavan",
+    "irish": "An Cabhán",
+    "province": "Ulster",
+    "lat": 54.0,
+    "lon": -7.36,
+    "outline": "images/counties/cavan.svg"
+  },
+  {
+    "name": "Clare",
+    "irish": "An Clár",
+    "province": "Munster",
+    "lat": 52.86,
+    "lon": -9.0,
+    "outline": "images/counties/clare.svg"
+  },
+  {
+    "name": "Cork",
+    "irish": "Corcaigh",
+    "province": "Munster",
+    "lat": 51.95,
+    "lon": -8.7,
+    "outline": "images/counties/cork.svg"
+  },
+  {
+    "name": "Derry",
+    "irish": "Doire",
+    "province": "Ulster",
+    "lat": 54.93,
+    "lon": -6.95,
+    "outline": "images/counties/derry.svg"
+  },
+  {
+    "name": "Donegal",
+    "irish": "Dún na nGall",
+    "province": "Ulster",
+    "lat": 54.92,
+    "lon": -8.0,
+    "outline": "images/counties/donegal.svg"
+  },
+  {
+    "name": "Down",
+    "irish": "An Dún",
+    "province": "Ulster",
+    "lat": 54.35,
+    "lon": -5.95,
+    "outline": "images/counties/down.svg"
+  },
+  {
+    "name": "Dublin",
+    "irish": "Baile Átha Cliath",
+    "province": "Leinster",
+    "lat": 53.38,
+    "lon": -6.25,
+    "outline": "images/counties/dublin.svg"
+  },
+  {
+    "name": "Fermanagh",
+    "irish": "Fear Manach",
+    "province": "Ulster",
+    "lat": 54.35,
+    "lon": -7.63,
+    "outline": "images/counties/fermanagh.svg"
+  },
+  {
+    "name": "Galway",
+    "irish": "Gaillimh",
+    "province": "Connacht",
+    "lat": 53.35,
+    "lon": -8.75,
+    "outline": "images/counties/galway.svg"
+  },
+  {
+    "name": "Kerry",
+    "irish": "Ciarraí",
+    "province": "Munster",
+    "lat": 52.15,
+    "lon": -9.6,
+    "outline": "images/counties/kerry.svg"
+  },
+  {
+    "name": "Kildare",
+    "irish": "Cill Dara",
+    "province": "Leinster",
+    "lat": 53.2,
+    "lon": -6.8,
+    "outline": "images/counties/kildare.svg"
+  },
+  {
+    "name": "Kilkenny",
+    "irish": "Cill Chainnigh",
+    "province": "Leinster",
+    "lat": 52.58,
+    "lon": -7.2,
+    "outline": "images/counties/kilkenny.svg"
+  },
+  {
+    "name": "Laois",
+    "irish": "Laois",
+    "province": "Leinster",
+    "lat": 52.97,
+    "lon": -7.35,
+    "outline": "images/counties/laois.svg"
+  },
+  {
+    "name": "Leitrim",
+    "irish": "Liatroim",
+    "province": "Connacht",
+    "lat": 54.13,
+    "lon": -8.0,
+    "outline": "images/counties/leitrim.svg"
+  },
+  {
+    "name": "Limerick",
+    "irish": "Luimneach",
+    "province": "Munster",
+    "lat": 52.5,
+    "lon": -8.75,
+    "outline": "images/counties/limerick.svg"
+  },
+  {
+    "name": "Longford",
+    "irish": "An Longfort",
+    "province": "Leinster",
+    "lat": 53.73,
+    "lon": -7.7,
+    "outline": "images/counties/longford.svg"
+  },
+  {
+    "name": "Louth",
+    "irish": "Lú",
+    "province": "Leinster",
+    "lat": 53.92,
+    "lon": -6.48,
+    "outline": "images/counties/louth.svg"
+  },
+  {
+    "name": "Mayo",
+    "irish": "Maigh Eo",
+    "province": "Connacht",
+    "lat": 53.9,
+    "lon": -9.35,
+    "outline": "images/counties/mayo.svg"
+  },
+  {
+    "name": "Meath",
+    "irish": "An Mhí",
+    "province": "Leinster",
+    "lat": 53.62,
+    "lon": -6.7,
+    "outline": "images/counties/meath.svg"
+  },
+  {
+    "name": "Monaghan",
+    "irish": "Muineachán",
+    "province": "Ulster",
+    "lat": 54.15,
+    "lon": -6.95,
+    "outline": "images/counties/monaghan.svg"
+  },
+  {
+    "name": "Offaly",
+    "irish": "Uíbh Fhailí",
+    "province": "Leinster",
+    "lat": 53.23,
+    "lon": -7.6,
+    "outline": "images/counties/offaly.svg"
+  },
+  {
+    "name": "Roscommon",
+    "irish": "Ros Comáin",
+    "province": "Connacht",
+    "lat": 53.7,
+    "lon": -8.25,
+    "outline": "images/counties/roscommon.svg"
+  },
+  {
+    "name": "Sligo",
+    "irish": "Sligeach",
+    "province": "Connacht",
+    "lat": 54.15,
+    "lon": -8.6,
+    "outline": "images/counties/sligo.svg"
+  },
+  {
+    "name": "Tipperary",
+    "irish": "Tiobraid Árann",
+    "province": "Munster",
+    "lat": 52.65,
+    "lon": -7.9,
+    "outline": "images/counties/tipperary.svg"
+  },
+  {
+    "name": "Tyrone",
+    "irish": "Tír Eoghain",
+    "province": "Ulster",
+    "lat": 54.6,
+    "lon": -7.2,
+    "outline": "images/counties/tyrone.svg"
+  },
+  {
+    "name": "Waterford",
+    "irish": "Port Láirge",
+    "province": "Munster",
+    "lat": 52.2,
+    "lon": -7.6,
+    "outline": "images/counties/waterford.svg"
+  },
+  {
+    "name": "Westmeath",
+    "irish": "An Iarmhí",
+    "province": "Leinster",
+    "lat": 53.53,
+    "lon": -7.45,
+    "outline": "images/counties/westmeath.svg"
+  },
+  {
+    "name": "Wexford",
+    "irish": "Loch Garman",
+    "province": "Leinster",
+    "lat": 52.45,
+    "lon": -6.55,
+    "outline": "images/counties/wexford.svg"
+  },
+  {
+    "name": "Wicklow",
+    "irish": "Cill Mhantáin",
+    "province": "Leinster",
+    "lat": 52.98,
+    "lon": -6.38,
+    "outline": "images/counties/wicklow.svg"
+  }
+]

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up | Cúpla Ceist</title>
+  <meta name="description" content="Cúpla Ceist: three quick daily puzzles with an Irish twist.">
+  <!-- Fonts: Fredoka for headings, Nunito for body text (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <!-- ===== Header (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Cúpla Ceist home">
+        <span class="logo-tile" aria-hidden="true">C</span>
+        <span class="logo-tile logo-tile--present" aria-hidden="true">C</span>
+        <span class="logo-text">cúpla ceist</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Games</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li class="nav-login"><a href="login.html">Log in</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="streak-badge">
+          <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1C9 5 13 6 13 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#F4A42C" stroke="#1D2433" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span data-streak>0 day streak</span>
+        </span>
+        <a class="btn btn--dark" href="login.html">Log in</a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#1D2433" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro container">
+      <h1>Sign up</h1>
+      <p>Create an account to join the leaderboard. Coming soon.</p>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <span class="logo-text">cúpla ceist</span>
+      <ul class="footer-links">
+        <li><a href="how-to-play.html">How to play</a></li>
+        <li><a href="stats.html">Your stats</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+      <p class="footer-note">Made in Dublin. Go raibh maith agat as imirt.</p>
+    </div>
+  </footer>
+
+  <!-- Shared scripts: order matters (daily -> stats -> main) -->
+  <script src="js/daily.js" defer></script>
+  <script src="js/stats.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

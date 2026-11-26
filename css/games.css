@@ -1,0 +1,423 @@
+/* =========================================================
+   Cúpla Focal: game styles
+   Shared game layout, then Focal, Contae and Ceangail.
+   ========================================================= */
+
+/* ---------- Shared game layout ---------- */
+.game-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.game-title { text-align: center; }
+.game-title h1 { font-size: var(--text-2xl); }
+.game-title p { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-muted); }
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border: var(--border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.game-main {
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.game-main--narrow { max-width: 560px; }
+.game-main--medium { max-width: 640px; }
+
+.game-help {
+  max-width: 520px;
+  margin: 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.load-error {
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: #FFE9E9;
+  font-weight: 700;
+}
+
+/* Result panel shown when a game ends */
+.result {
+  width: 100%;
+  max-width: 440px;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  text-align: center;
+  animation: pop-in 0.3s ease;
+}
+
+.result[hidden] { display: none; }
+.result h2 { font-size: 1.75rem; }
+.result p { margin: 0; color: var(--color-muted); }
+.result strong { color: var(--color-ink); }
+.result-next { font-weight: 800; color: var(--color-focal-dark); }
+.result-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
+
+@keyframes pop-in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+.shake { animation: shake 0.35s ease; }
+
+/* =========================================================
+   Focal
+   ========================================================= */
+.board {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: var(--space-2);
+}
+
+.board-row-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-2);
+}
+
+.tile {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  text-transform: uppercase;
+}
+
+.tile--filled { border-color: var(--color-ink); animation: tile-pop 0.12s ease; }
+
+/* Colour classes are added by focal.js after a guess */
+.tile--correct, .tile--present, .tile--absent {
+  border-color: var(--color-ink);
+  color: #fff;
+  animation: flip 0.5s ease both;
+}
+
+.tile--correct { background: var(--color-correct); }
+.tile--present { background: var(--color-present); color: var(--color-ink); }
+.tile--absent { background: var(--color-absent); }
+
+@keyframes tile-pop {
+  50% { transform: scale(1.1); }
+}
+
+@keyframes flip {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+
+.keyboard {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.keyboard-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 58px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--color-key);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--text-lg);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.key:active { transform: scale(0.94); }
+.key--wide { flex: 1.5 1 0; font-size: 0.8rem; }
+.key--correct { background: var(--color-correct); color: #fff; }
+.key--present { background: var(--color-present); }
+.key--absent { background: var(--color-absent); color: #fff; }
+
+/* =========================================================
+   Contae
+   ========================================================= */
+.county-frame {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.county-frame .eyebrow {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  color: var(--color-contae-dark);
+}
+
+.county-frame img {
+  width: 80%;
+  height: 240px;
+  object-fit: contain;
+}
+
+.guess-form {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.guess-form label { font-weight: 800; }
+
+.guess-input-row { display: flex; gap: var(--space-2); }
+
+.guess-input {
+  flex: 1;
+  min-width: 0;
+  height: 54px;
+  padding: 0 var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: var(--space-1) 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  z-index: 5;
+}
+
+.suggestions[hidden] { display: none; }
+
+.suggestions button {
+  display: block;
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--color-key);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.suggestions button:hover,
+.suggestions button.is-active { background: var(--color-contae-soft); }
+
+.guess-list {
+  width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.guess-row {
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 6px var(--space-3) 6px var(--space-4);
+  border: 2px dashed var(--color-line);
+  border-radius: var(--radius-md);
+}
+
+.guess-row--filled { border: var(--border); background: var(--color-surface); animation: pop-in 0.25s ease; }
+.guess-row--warm { background: #FFE2B0; }
+.guess-row--hot { background: var(--color-present); }
+.guess-row--correct { background: var(--color-correct); color: #fff; }
+
+.guess-name { flex: 1; font-weight: 800; font-size: var(--text-lg); }
+.guess-dist { min-width: 70px; text-align: right; font-weight: 800; }
+
+.guess-arrow {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.guess-pct {
+  min-width: 54px;
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+/* =========================================================
+   Ceangail
+   ========================================================= */
+.solved-groups {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.solved-group {
+  padding: var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  animation: pop-in 0.3s ease;
+}
+
+.solved-group h3 { font-size: var(--text-lg); letter-spacing: 1px; }
+.solved-group p { margin: 0; font-weight: 700; }
+
+/* One colour per difficulty level, each with a different lightness */
+.solved-group--0 { background: var(--color-present); }
+.solved-group--1 { background: var(--color-correct); color: #fff; }
+.solved-group--2 { background: var(--color-contae); color: #fff; }
+.solved-group--3 { background: var(--color-ceangail); color: #fff; }
+
+.word-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.word-btn {
+  min-height: 76px;
+  padding: var(--space-1);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.word-btn:active { transform: scale(0.95); }
+
+.word-btn[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: #fff;
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+.lives {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 800;
+}
+
+.life {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-ceangail);
+}
+
+.life--lost { background: transparent; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .tile { width: 54px; height: 54px; font-size: 1.7rem; }
+  .key { height: 52px; font-size: var(--text-base); }
+  .key--wide { font-size: 0.7rem; }
+  .keyboard-row { gap: 4px; }
+  .back-link span { display: none; }
+  .word-btn { min-height: 64px; font-size: 0.8rem; }
+  .guess-dist { min-width: 56px; font-size: var(--text-sm); }
+  .guess-pct { min-width: 44px; }
+}

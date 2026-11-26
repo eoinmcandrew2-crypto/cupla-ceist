@@ -1,0 +1,242 @@
+[
+  {
+    "groups": [
+      {
+        "title": "IRISH FOR \"BRILLIANT\"",
+        "words": [
+          "DEADLY",
+          "SOUND",
+          "CLASS",
+          "GRAND"
+        ]
+      },
+      {
+        "title": "DUBLIN AREAS",
+        "words": [
+          "CABRA",
+          "RAHENY",
+          "SWORDS",
+          "CRUMLIN"
+        ]
+      },
+      {
+        "title": "HURLING WORDS",
+        "words": [
+          "PUCK",
+          "SOLO",
+          "BAS",
+          "SLIOTAR"
+        ]
+      },
+      {
+        "title": "___ BAG",
+        "words": [
+          "SPICE",
+          "TEA",
+          "BIN",
+          "KIT"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "title": "THE FOUR PROVINCES",
+        "words": [
+          "ULSTER",
+          "MUNSTER",
+          "LEINSTER",
+          "CONNACHT"
+        ]
+      },
+      {
+        "title": "IRISH RIVERS",
+        "words": [
+          "SHANNON",
+          "LIFFEY",
+          "BOYNE",
+          "BARROW"
+        ]
+      },
+      {
+        "title": "___ PARK, DUBLIN",
+        "words": [
+          "PHOENIX",
+          "CROKE",
+          "MARLAY",
+          "DALYMOUNT"
+        ]
+      },
+      {
+        "title": "RAINY WEATHER",
+        "words": [
+          "DRIZZLE",
+          "MIST",
+          "SHOWER",
+          "DOWNPOUR"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "title": "CHIPPER ORDERS",
+        "words": [
+          "CHIPS",
+          "SAUSAGE",
+          "COD",
+          "BURGER"
+        ]
+      },
+      {
+        "title": "WORDS FOR NONSENSE",
+        "words": [
+          "GUFF",
+          "BLATHER",
+          "CODOLOGY",
+          "MALARKEY"
+        ]
+      },
+      {
+        "title": "GAA COUNTY NICKNAMES",
+        "words": [
+          "CATS",
+          "DÉISE",
+          "REBELS",
+          "TRIBESMEN"
+        ]
+      },
+      {
+        "title": "IRISH WRITERS",
+        "words": [
+          "JOYCE",
+          "WILDE",
+          "BECKETT",
+          "HEANEY"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "title": "TRAD INSTRUMENTS",
+        "words": [
+          "FIDDLE",
+          "BODHRÁN",
+          "BANJO",
+          "CONCERTINA"
+        ]
+      },
+      {
+        "title": "IRISH DANCES",
+        "words": [
+          "REEL",
+          "JIG",
+          "HORNPIPE",
+          "SLIDE"
+        ]
+      },
+      {
+        "title": "IRISH BANDS",
+        "words": [
+          "POGUES",
+          "CRANBERRIES",
+          "CORRS",
+          "DUBLINERS"
+        ]
+      },
+      {
+        "title": "___ BREAD",
+        "words": [
+          "SODA",
+          "BROWN",
+          "BATCH",
+          "POTATO"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "title": "IRISH ISLANDS",
+        "words": [
+          "ARAN",
+          "ACHILL",
+          "VALENTIA",
+          "RATHLIN"
+        ]
+      },
+      {
+        "title": "DART STOPS",
+        "words": [
+          "HOWTH",
+          "BRAY",
+          "MALAHIDE",
+          "SANDYCOVE"
+        ]
+      },
+      {
+        "title": "WINDY WEATHER",
+        "words": [
+          "GALE",
+          "GUST",
+          "BREEZE",
+          "SQUALL"
+        ]
+      },
+      {
+        "title": "___ STONE",
+        "words": [
+          "BLARNEY",
+          "MILE",
+          "KIDNEY",
+          "STEPPING"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "title": "COMMON IRISH SURNAMES",
+        "words": [
+          "MURPHY",
+          "KELLY",
+          "BYRNE",
+          "RYAN"
+        ]
+      },
+      {
+        "title": "IRISH SAINTS",
+        "words": [
+          "PATRICK",
+          "BRIGID",
+          "COLMCILLE",
+          "KEVIN"
+        ]
+      },
+      {
+        "title": "IN A FULL IRISH",
+        "words": [
+          "RASHER",
+          "PUDDING",
+          "EGG",
+          "BEANS"
+        ]
+      },
+      {
+        "title": "IRISH MOUNTAINS",
+        "words": [
+          "ERRIGAL",
+          "CARRAUNTOOHIL",
+          "MWEELREA",
+          "LUGNAQUILLA"
+        ]
+      }
+    ]
+  }
+]

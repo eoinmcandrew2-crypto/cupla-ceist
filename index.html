@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Irish puzzles | Cúpla Ceist</title>
+  <meta name="description" content="Cúpla Ceist: three quick daily puzzles with an Irish twist.">
+  <!-- Fonts: Fredoka for headings, Nunito for body text (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <!-- ===== Header (same on every page) ===== -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Cúpla Ceist home">
+        <span class="logo-tile" aria-hidden="true">C</span>
+        <span class="logo-tile logo-tile--present" aria-hidden="true">C</span>
+        <span class="logo-text">cúpla ceist</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" aria-current="page">Games</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="leaderboard.html">Leaderboard</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li class="nav-login"><a href="login.html">Log in</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="streak-badge">
+          <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1C9 5 13 6 13 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z" fill="#F4A42C" stroke="#1D2433" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span data-streak>0 day streak</span>
+        </span>
+        <a class="btn btn--dark" href="login.html">Log in</a>
+        <button class="nav-toggle" type="button" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="#1D2433" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero container">
+      <div class="hero-tiles" aria-hidden="true">
+        <span class="hero-tile">C</span>
+        <span class="hero-tile">E</span>
+        <span class="hero-tile">I</span>
+        <span class="hero-tile">S</span>
+        <span class="hero-tile">T</span>
+      </div>
+      <h1>Three small puzzles. Every single day.</h1>
+      <p class="hero-lead">A word, a county and a connection. Takes only a few minutes. Same puzzles for everyone, so you can slag your friends.</p>
+      <p class="hero-meta"><span id="today-info">Today's puzzles</span> · New puzzles in <span class="countdown" data-countdown>--:--:--</span></p>
+    </section>
+
+    <!-- ===== Game cards ===== -->
+    <section class="grid-3 container" aria-label="Today's games">
+      <article class="card card--raised game-card">
+        <div class="game-card-head">
+          <h2>Focal</h2>
+          <span class="badge badge--focal" data-status="focal">NOT PLAYED</span>
+        </div>
+        <div class="game-preview" aria-hidden="true">
+          <div class="mini-row">
+            <span class="mini-tile mini-tile--absent">S</span>
+            <span class="mini-tile mini-tile--present">C</span>
+            <span class="mini-tile mini-tile--correct">R</span>
+            <span class="mini-tile mini-tile--absent">O</span>
+            <span class="mini-tile mini-tile--absent">N</span>
+          </div>
+          <div class="mini-row">
+            <span class="mini-tile mini-tile--empty"></span>
+            <span class="mini-tile mini-tile--empty"></span>
+            <span class="mini-tile mini-tile--empty"></span>
+            <span class="mini-tile mini-tile--empty"></span>
+            <span class="mini-tile mini-tile--empty"></span>
+          </div>
+        </div>
+        <p>Guess the five-letter word in six tries. Green is spot on, orange is in the wrong place.</p>
+        <a class="btn btn--focal" href="focal.html" data-play="focal">Play Focal</a>
+      </article>
+
+      <article class="card card--raised game-card">
+        <div class="game-card-head">
+          <h2>Contae</h2>
+          <span class="badge badge--contae" data-status="contae">NOT PLAYED</span>
+        </div>
+        <div class="game-preview" aria-hidden="true">
+          <img class="mini-county" src="images/counties/leitrim.svg" alt="">
+        </div>
+        <p>Name the county from its outline. Every wrong guess tells you how far off you are.</p>
+        <a class="btn btn--contae" href="contae.html" data-play="contae">Play Contae</a>
+      </article>
+
+      <article class="card card--raised game-card">
+        <div class="game-card-head">
+          <h2>Ceangail</h2>
+          <span class="badge badge--ceangail" data-status="ceangail">NOT PLAYED</span>
+        </div>
+        <div class="game-preview" aria-hidden="true">
+          <div class="mini-grid">
+            <span class="mini-word">CABRA</span><span class="mini-word">BOWL</span><span class="mini-word mini-word--selected">RAHENY</span><span class="mini-word">GRAND</span>
+            <span class="mini-word">SWORDS</span><span class="mini-word mini-word--selected">DEADLY</span><span class="mini-word">PUCK</span><span class="mini-word">SOUND</span>
+          </div>
+        </div>
+        <p>Sort sixteen words into four sneaky groups. Four mistakes and you're out.</p>
+        <a class="btn btn--ceangail" href="ceangail.html" data-play="ceangail">Play Ceangail</a>
+      </article>
+    </section>
+
+    <!-- ===== Stats + leaderboard ===== -->
+    <section class="grid-2 container">
+      <div class="stats-panel">
+        <h2>Your Focal stats</h2>
+        <div class="stat-row">
+          <div><div class="stat-number" id="stat-played">0</div><div class="stat-label">Played</div></div>
+          <div><div class="stat-number" id="stat-win">0</div><div class="stat-label">Win %</div></div>
+          <div><div class="stat-number stat-number--hot" id="stat-streak">0</div><div class="stat-label">Streak</div></div>
+          <div><div class="stat-number" id="stat-best">0</div><div class="stat-label">Best</div></div>
+        </div>
+        <div class="dist" id="distribution" aria-label="Guess distribution"></div>
+      </div>
+
+      <div class="card">
+        <div class="board-head">
+          <h2>Today's leaderboard</h2>
+          <a href="leaderboard.html">See all</a>
+        </div>
+        <ol class="board-list" id="leaderboard"></ol>
+      </div>
+    </section>
+
+    <!-- ===== Plus promo ===== -->
+    <section class="promo-row container">
+      <div class="promo">
+        <p class="eyebrow">Cúpla Ceist+</p>
+        <h2>Play the whole archive. No ads. Bragging rights.</h2>
+        <p>€2.99 a month or €24 a year. Plus mugs, tote bags and t-shirts for the true puzzle heads.</p>
+        <div class="promo-actions">
+          <a class="btn btn--dark" href="shop.html">Go Plus</a>
+          <a class="btn btn--light" href="shop.html">Visit the shop</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <span class="logo-text">cúpla ceist</span>
+      <ul class="footer-links">
+        <li><a href="how-to-play.html">How to play</a></li>
+        <li><a href="stats.html">Your stats</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+      <p class="footer-note">Made in Dublin. Go raibh maith agat as imirt.</p>
+    </div>
+  </footer>
+
+  <!-- Shared scripts: order matters (daily -> stats -> main) -->
+  <script src="js/daily.js" defer></script>
+  <script src="js/stats.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>
