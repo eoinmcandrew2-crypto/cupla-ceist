@@ -11,6 +11,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <!-- Shop-only styles (uses the variables from css/variables.css) -->
+  <style>
+    .shop-intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); }
+    .cart-count {
+      display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 var(--space-2);
+      border-radius: var(--radius-pill); background: var(--color-present); color: var(--color-ink); font-size: var(--text-sm);
+    }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-5); }
+    .product-card { display: flex; flex-direction: column; gap: var(--space-3); }
+    .product-img-wrap { border: var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .product-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .product-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+    .product-head h2 { font-size: var(--text-xl); }
+    .product-head .badge { flex-shrink: 0; margin-top: var(--space-1); }
+    .product-desc { margin: 0; color: var(--color-muted); flex-grow: 1; }
+    .product-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); margin-top: var(--space-2); }
+    .product-price { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; }
+  </style>
 </head>
 <body>
   <!-- ===== Header (same on every page) ===== -->
@@ -43,9 +61,16 @@
   </header>
 
   <main>
-    <section class="page-intro container">
-      <h1>Shop</h1>
-      <p>Cúpla Ceist+ and merch for puzzle heads. Coming soon.</p>
+    <section class="page-intro container shop-intro">
+      <div>
+        <h1>Shop</h1>
+        <p>Cúpla Ceist+ and merch for puzzle heads.</p>
+      </div>
+      <a class="btn btn--light" href="cart.html">View cart <span class="cart-count" data-cart-count>0</span></a>
+    </section>
+
+    <section class="product-grid container" id="product-grid" aria-label="Products">
+      <p>Loading products…</p>
     </section>
   </main>
 
@@ -67,5 +92,6 @@
   <script src="js/daily.js" defer></script>
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/cart.js" defer></script>
 </body>
 </html>

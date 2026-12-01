@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "id": "plus-monthly",
+    "name": "Cúpla Ceist+ Monthly",
+    "price": 2.99,
+    "image": "images/shop/plus-monthly.svg",
+    "description": "The whole archive, no ads. Billed every month, cancel any time.",
+    "badge": "PLUS",
+    "accent": "focal"
+  },
+  {
+    "id": "plus-yearly",
+    "name": "Cúpla Ceist+ Yearly",
+    "price": 24.00,
+    "image": "images/shop/plus-yearly.svg",
+    "description": "A full year of Plus for the price of eight months.",
+    "badge": "BEST VALUE",
+    "accent": "ceangail"
+  },
+  {
+    "id": "mug",
+    "name": "Cúpla Ceist Mug",
+    "price": 12.00,
+    "image": "images/shop/mug.svg",
+    "description": "A big ceramic mug for your morning Focal.",
+    "badge": "MERCH",
+    "accent": "contae"
+  },
+  {
+    "id": "tote",
+    "name": "Tote Bag",
+    "price": 15.00,
+    "image": "images/shop/tote.svg",
+    "description": "Strong cotton tote. Fits a laptop and a few puzzle books.",
+    "badge": "MERCH",
+    "accent": "contae"
+  },
+  {
+    "id": "tshirt",
+    "name": "T-Shirt",
+    "price": 20.00,
+    "image": "images/shop/tshirt.svg",
+    "description": "Soft black tee with the two-tile logo. Unisex fit.",
+    "badge": "MERCH",
+    "accent": "contae"
+  },
+  {
+    "id": "gift-card",
+    "name": "Gift Card (€10)",
+    "price": 10.00,
+    "image": "images/shop/gift-card.svg",
+    "description": "Treat a friend to Plus or something from the shop.",
+    "badge": "GIFT",
+    "accent": "focal"
+  }
+]
