@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+
 </head>
 <body>
   <!-- ===== Header (same on every page) ===== -->
@@ -43,9 +44,9 @@
   </header>
 
   <main>
-    <section class="page-intro container">
-      <h1>Blog post</h1>
-      <p>A full article. Coming soon.</p>
+    <section class="container" style="max-width:760px;margin:var(--space-7) auto">
+      <a class="btn btn--light" href="blog.html">Back to blog</a>
+      <article class="card" id="post" style="margin-top:var(--space-5)"><p>Loading article…</p></article>
     </section>
   </main>
 
@@ -67,5 +68,22 @@
   <script src="js/daily.js" defer></script>
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const article = document.getElementById('post');
+      try {
+        const posts = await loadJSON('data/posts.json');
+        const id = new URLSearchParams(location.search).get('id');
+        const post = posts.find(item => String(item.id) === id);
+        if (!post) { article.textContent = 'Post not found. Return to the blog to choose an article.'; return; }
+        document.title = post.title + ' | Cúpla Ceist';
+        const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = post.category;
+        const heading = document.createElement('h1'); heading.textContent = post.title;
+        article.replaceChildren(badge, heading);
+        for (const text of post.paragraphs) { const paragraph = document.createElement('p'); paragraph.textContent = text; paragraph.style.marginTop = 'var(--space-4)'; article.append(paragraph); }
+      } catch (error) { article.textContent = 'Could not load this article. Please use Live Server and try again.'; }
+    });
+  </script>
 </body>
 </html>

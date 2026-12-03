@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+
 </head>
 <body>
   <!-- ===== Header (same on every page) ===== -->
@@ -43,10 +44,8 @@
   </header>
 
   <main>
-    <section class="page-intro container">
-      <h1>Blog</h1>
-      <p>Puzzle tips and the word of the day. Coming soon.</p>
-    </section>
+    <section class="page-intro container"><h1>Blog</h1><p>Puzzle tips, Irish geography and a cúpla focal.</p></section>
+    <section class="grid-2 container" id="posts" aria-label="Blog posts" style="margin-bottom:var(--space-7)"><p>Loading posts…</p></section>
   </main>
 
   <!-- ===== Footer (same on every page) ===== -->
@@ -67,5 +66,24 @@
   <script src="js/daily.js" defer></script>
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const list = document.getElementById('posts');
+      try {
+        const posts = await loadJSON('data/posts.json');
+        list.replaceChildren();
+        for (const post of posts) {
+          const card = document.createElement('article');
+          card.className = 'card card--raised game-card';
+          const badge = document.createElement('span'); badge.className = 'badge'; badge.textContent = post.category;
+          const title = document.createElement('h2'); title.textContent = post.title;
+          const summary = document.createElement('p'); summary.textContent = post.summary;
+          const link = document.createElement('a'); link.className = 'btn btn--light'; link.href = 'blog-post.html?id=' + encodeURIComponent(post.id); link.textContent = 'Read more'; link.setAttribute('aria-label', 'Read ' + post.title);
+          card.append(badge, title, summary, link); list.append(card);
+        }
+      } catch (error) { list.textContent = 'Could not load posts. Please use Live Server and try again.'; }
+    });
+  </script>
 </body>
 </html>
