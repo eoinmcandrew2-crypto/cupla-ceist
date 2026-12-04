@@ -46,8 +46,7 @@ function getMyScore(game) {
 }
 
 function getMyName() {
-  const user = readStore('cf-user', null);
-  return user && user.username ? user.username : 'You';
+  return getUsername() || 'You';
 }
 
 function buildRanking(game) {

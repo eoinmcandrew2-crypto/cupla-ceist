@@ -59,8 +59,8 @@
   }
 
   if (todayScore) {
-    const user = readStore('cf-user', null);
-    players.push({ name: user ? `You (${user.username})` : 'You', focal: todayScore, me: true });
+    const username = getUsername();
+    players.push({ name: username ? `You (${username})` : 'You', focal: todayScore, me: true });
   }
 
   players

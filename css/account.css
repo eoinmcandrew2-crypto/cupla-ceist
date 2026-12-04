@@ -1,0 +1,5 @@
+.account-form { max-width: 460px; margin: 0 auto var(--space-7); display: grid; gap: var(--space-4); }
+.account-form label { display: block; font-weight: 800; }
+.account-form input { width: 100%; box-sizing: border-box; padding: var(--space-3); border: var(--border); border-radius: var(--radius-sm); font: inherit; }
+.account-form input[aria-invalid="true"] { border-color: var(--color-error); }
+.field-error { color: var(--color-error); font-size: var(--text-sm); margin: 0; }

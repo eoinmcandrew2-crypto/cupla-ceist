@@ -22,6 +22,14 @@ function updateStreakBadge() {
   badge.textContent = `${best} day streak`;
 }
 
+function getUsername() {
+  try {
+    return localStorage.getItem('cupla-ceist-session');
+  } catch (error) {
+    return null;
+  }
+}
+
 let toastTimer;
 function showToast(message, duration = 1600) {
   let toast = document.querySelector('.toast');

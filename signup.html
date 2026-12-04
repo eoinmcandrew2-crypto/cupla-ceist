@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/account.css">
 </head>
 <body>
   <header class="site-header">
@@ -41,10 +42,14 @@
   </header>
 
   <main>
-    <section class="page-intro container">
-      <h1>Sign up</h1>
-      <p>Create an account to join the leaderboard. Coming soon.</p>
-    </section>
+    <section class="page-intro container"><h1>Sign up</h1><p>Create your puzzle account.</p></section>
+    <section class="container"><form class="card account-form" id="signup-form" novalidate>
+      <div><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="username" required aria-describedby="username-error"><p class="field-error" id="username-error" aria-live="polite"></p></div><div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="field-error" id="email-error" aria-live="polite"></p></div><div><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-error"><p class="field-error" id="password-error" aria-live="polite"></p></div><div><label for="confirm">Confirm password</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required aria-describedby="confirm-error"><p class="field-error" id="confirm-error" aria-live="polite"></p></div>
+      <p class="field-error" id="form-error" role="alert"></p>
+      <button class="btn btn--dark" type="submit">Sign up</button>
+      <p>Already registered? <a href="login.html">Log in</a></p>
+      <small>Demo account stored in this browser only. Do not use a real password.</small>
+    </form><section id="account-status" class="card account-form" hidden></section></section>
   </main>
 
   <footer class="site-footer">
@@ -63,5 +68,6 @@
   <script src="js/daily.js" defer></script>
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/auth.js" defer></script>
 </body>
 </html>

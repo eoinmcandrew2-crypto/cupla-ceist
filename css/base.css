@@ -135,6 +135,20 @@ main { flex: 1; }
 
 .nav-login { display: none; }
 
+.nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav-user-name {
+  max-width: 140px;
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .nav-toggle {
   display: none;
   width: 44px;
@@ -512,10 +526,12 @@ main { flex: 1; }
   .nav-links a { display: block; padding: var(--space-3) 0; }
   .streak-badge { display: none; }
   .nav-login { display: list-item; }
+  .nav-login .nav-user { padding: var(--space-2) 0; }
+  .nav-actions .nav-user-name { display: none; }
 }
 
 @media (max-width: 560px) {
-  .nav-actions .btn { display: none; }
+  .nav-actions .btn, .nav-actions .nav-user { display: none; }
   .hero h1 { font-size: 2.25rem; }
   .hero-tile { width: 52px; height: 52px; font-size: 28px; }
   .grid-3, .grid-2 { grid-template-columns: 1fr; }

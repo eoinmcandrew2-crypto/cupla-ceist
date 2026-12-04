@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": 1,
+    "title": "Five letters, six chances",
+    "category": "Focal",
+    "summary": "A few simple tips for your next word puzzle.",
+    "paragraphs": [
+      "Focal gives you six chances to guess a five-letter word. Start with a word that uses a mix of common letters and vowels so that your first guess gives you useful clues.",
+      "Green means the letter is in the correct position. Orange means the letter is in the word but belongs somewhere else. Use those clues to narrow down your next guess instead of starting from scratch.",
+      "Take your time and look at the letters you have already ruled out. A little practice every day can help you spot patterns more quickly."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Getting to know the counties",
+    "category": "Contae",
+    "summary": "Learn Irish geography one outline at a time.",
+    "paragraphs": [
+      "Contae is the Irish word for county. In this game you try to recognise an Irish county from its outline. It is a quick way to practise geography without needing a textbook.",
+      "Look for distinctive coastlines, narrow stretches and unusual borders. If you are unsure, make a guess and use the distance feedback to help narrow down the possibilities.",
+      "After playing, find the county on a map and look at its neighbours. Over time, the shapes and locations become much more familiar."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Finding the connection",
+    "category": "Ceangail",
+    "summary": "How to approach groups of four words.",
+    "paragraphs": [
+      "Ceangail challenges you to find four groups of four related words. Read all sixteen words before choosing your first group. Sometimes a word can fit more than one possible category.",
+      "Start with the connection you are most confident about. Think about meanings, themes and phrases that might link the words together.",
+      "If you get stuck, try looking at the remaining words in a different way. The aim is to find four complete groups, not just one convincing pair."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "A cúpla focal for every day",
+    "category": "Irish",
+    "summary": "Four useful Irish expressions to try.",
+    "paragraphs": [
+      "Cúpla focal means a few words. You do not need to be fluent to bring a little Irish into your day. Start with Dia duit (hello) and Go raibh maith agat (thank you).",
+      "Slán is a useful way to say goodbye, while Maith thú means well done. Try using these expressions with friends or classmates when the opportunity comes up.",
+      "Learning a language can be more enjoyable when it becomes a small daily habit. A few words at a time is a great place to start."
+    ]
+  }
+]
