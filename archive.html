@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archive | Cúpla Ceist</title>
   <meta name="description" content="Cúpla Ceist: three quick daily puzzles with an Irish twist.">
-  <!-- Fonts: Fredoka for headings, Nunito for body text (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/archive.css">
 </head>
 <body>
-  <!-- ===== Header (same on every page) ===== -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <a class="logo" href="index.html" aria-label="Cúpla Ceist home">
@@ -44,12 +43,54 @@
 
   <main>
     <section class="page-intro container">
+      <p class="eyebrow" id="ar-range">Past puzzles</p>
       <h1>Archive</h1>
-      <p>Play any past puzzle from the calendar. Coming soon.</p>
+      <p>Missed a day? Every past puzzle and its answer is here. Answers stay hidden until you choose to reveal them.</p>
     </section>
+
+    <div class="container ar-wrap">
+      <section class="card ar-today" aria-labelledby="ar-today-title">
+        <div>
+          <p class="eyebrow" id="ar-today-date">Today</p>
+          <h2 id="ar-today-title">Today's puzzles are still live</h2>
+          <p>Today's answers join the archive at midnight. New puzzles in <span class="ar-countdown" data-countdown>--:--:--</span>.</p>
+        </div>
+        <div class="ar-today-links">
+          <a class="btn btn--focal" href="focal.html">Play Focal</a>
+          <a class="btn btn--contae" href="contae.html">Play Contae</a>
+          <a class="btn btn--ceangail" href="ceangail.html">Play Ceangail</a>
+        </div>
+      </section>
+
+      <div class="ar-controls">
+        <div class="ar-filters" role="group" aria-label="Show games">
+          <button class="ar-filter" type="button" data-filter="all" aria-pressed="true">All games</button>
+          <button class="ar-filter ar-filter--focal" type="button" data-filter="focal" aria-pressed="false">Focal</button>
+          <button class="ar-filter ar-filter--contae" type="button" data-filter="contae" aria-pressed="false">Contae</button>
+          <button class="ar-filter ar-filter--ceangail" type="button" data-filter="ceangail" aria-pressed="false">Ceangail</button>
+        </div>
+        <div class="ar-actions">
+          <label class="ar-sort">
+            <span>Order</span>
+            <select id="ar-sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+          <button class="btn btn--light ar-reveal-all" type="button" id="ar-reveal-all" aria-pressed="false">Reveal all</button>
+        </div>
+      </div>
+
+      <p class="ar-count" id="ar-count" aria-live="polite"></p>
+      <ol class="ar-list" id="ar-list"></ol>
+      <p class="ar-empty" id="ar-empty" hidden>No past puzzles yet. Come back tomorrow!</p>
+
+      <div class="ar-more">
+        <button class="btn btn--dark" type="button" id="ar-more" hidden>Show more puzzles</button>
+      </div>
+    </div>
   </main>
 
-  <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
     <div class="footer-inner container">
       <span class="logo-text">cúpla ceist</span>
@@ -63,9 +104,9 @@
     </div>
   </footer>
 
-  <!-- Shared scripts: order matters (daily -> stats -> main) -->
   <script src="js/daily.js" defer></script>
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/archive.js" defer></script>
 </body>
 </html>

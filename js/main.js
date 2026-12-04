@@ -1,12 +1,8 @@
-// main.js: shared helpers loaded on every page.
-// Mobile menu, the streak badge in the nav, toast messages and loading JSON files.
-
 document.addEventListener('DOMContentLoaded', () => {
   setUpMobileMenu();
   updateStreakBadge();
 });
 
-// Hamburger menu on small screens
 function setUpMobileMenu() {
   const toggle = document.querySelector('.nav-toggle');
   const links = document.querySelector('.nav-links');
@@ -18,7 +14,6 @@ function setUpMobileMenu() {
   });
 }
 
-// Shows the player's best current streak across the three games
 function updateStreakBadge() {
   const badge = document.querySelector('[data-streak]');
   if (!badge) return;
@@ -27,7 +22,6 @@ function updateStreakBadge() {
   badge.textContent = `${best} day streak`;
 }
 
-// Short message that appears at the top of the screen, then fades
 let toastTimer;
 function showToast(message, duration = 1600) {
   let toast = document.querySelector('.toast');
@@ -44,15 +38,12 @@ function showToast(message, duration = 1600) {
   toastTimer = setTimeout(() => toast.classList.remove('is-visible'), duration);
 }
 
-// Loads a JSON file from the data folder
 async function loadJSON(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Could not load ${path}`);
   return response.json();
 }
 
-// Friendly message if the data can't load (usually because the page
-// was opened by double-clicking instead of through Live Server)
 function showLoadError(container) {
   const box = document.createElement('p');
   box.className = 'load-error';
@@ -60,7 +51,6 @@ function showLoadError(container) {
   container.prepend(box);
 }
 
-// Copies text to the clipboard and confirms with a toast
 async function copyText(text, successMessage) {
   try {
     await navigator.clipboard.writeText(text);
@@ -70,9 +60,8 @@ async function copyText(text, successMessage) {
   }
 }
 
-// Plays the shake animation on an element
 function shake(element) {
   element.classList.remove('shake');
-  void element.offsetWidth; // restart the animation
+  void element.offsetWidth;
   element.classList.add('shake');
 }

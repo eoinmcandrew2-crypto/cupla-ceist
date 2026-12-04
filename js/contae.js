@@ -1,11 +1,7 @@
-// contae.js: Contae, guess the county from its outline.
-// Each wrong guess shows the distance and direction to the right county,
-// plus how close you are as a percentage.
-
 (async function () {
   const GAME = 'contae';
   const MAX_GUESSES = 6;
-  const MAX_DISTANCE = 460; // km: roughly the furthest apart two county centres are
+  const MAX_DISTANCE = 460;
   const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
   const DIRECTIONS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
 
@@ -27,8 +23,6 @@
   }
 
   const puzzle = getPuzzleNumber();
-  // Step through the counties 13 at a time so the order isn't alphabetical.
-  // 13 and 32 share no factors, so every county comes up once every 32 days.
   const answer = counties[((puzzle - 1) * 13) % counties.length];
   const byName = Object.fromEntries(counties.map((c) => [c.name.toLowerCase(), c]));
 
@@ -37,10 +31,8 @@
 
   const state = getDayState(GAME, puzzle) || { puzzle, guesses: [], done: false, won: false };
 
-  // ---------- Geography maths ----------
   const toRadians = (deg) => (deg * Math.PI) / 180;
 
-  // Haversine formula: distance in km between two points on the Earth
   function distanceKm(a, b) {
     const dLat = toRadians(b.lat - a.lat);
     const dLon = toRadians(b.lon - a.lon);
@@ -49,7 +41,6 @@
     return Math.round(6371 * 2 * Math.asin(Math.sqrt(h)));
   }
 
-  // Compass direction from a to b, as one of eight arrows
   function directionIndex(a, b) {
     const y = Math.sin(toRadians(b.lon - a.lon)) * Math.cos(toRadians(b.lat));
     const x = Math.cos(toRadians(a.lat)) * Math.sin(toRadians(b.lat)) -
@@ -58,8 +49,6 @@
     return Math.round(bearing / 45) % 8;
   }
 
-  // ---------- Guess list ----------
-  // Six empty rows to start with
   const rows = [];
   for (let i = 0; i < MAX_GUESSES; i++) {
     const li = document.createElement('li');
@@ -108,7 +97,6 @@
     row.append(nameEl, distEl, arrowEl, pctEl);
   }
 
-  // ---------- Search suggestions ----------
   let activeIndex = -1;
 
   function matches(query) {
@@ -151,7 +139,6 @@
     if (event.key === 'Escape') suggestionsEl.hidden = true;
   });
 
-  // Enter or the Guess button: use the highlighted suggestion, or an exact match
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const active = suggestionsEl.querySelectorAll('button')[activeIndex];
@@ -159,7 +146,6 @@
     makeGuess(input.value);
   });
 
-  // ---------- Making a guess ----------
   function makeGuess(rawName) {
     if (state.done) return;
     const county = byName[rawName.trim().toLowerCase()];
@@ -217,12 +203,10 @@
     copyText(`Cúpla Ceist: Contae #${puzzle} ${score}/${MAX_GUESSES}\n${lines.join('\n')}`, 'Copied to clipboard');
   });
 
-  // Close suggestions when clicking elsewhere
   document.addEventListener('click', (event) => {
     if (!form.contains(event.target)) suggestionsEl.hidden = true;
   });
 
-  // ---------- Restore a game in progress ----------
   state.guesses.forEach((name, i) => renderGuess(i, name));
   updateFormState();
   if (state.done) showResult();

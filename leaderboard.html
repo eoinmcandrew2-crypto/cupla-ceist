@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leaderboard | Cúpla Ceist</title>
   <meta name="description" content="Cúpla Ceist: three quick daily puzzles with an Irish twist.">
-  <!-- Fonts: Fredoka for headings, Nunito for body text (Google Fonts) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/leaderboard.css">
 </head>
 <body>
-  <!-- ===== Header (same on every page) ===== -->
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
       <a class="logo" href="index.html" aria-label="Cúpla Ceist home">
@@ -43,13 +42,66 @@
   </header>
 
   <main>
-    <section class="page-intro container">
-      <h1>Leaderboard</h1>
-      <p>Daily and all-time rankings. Coming soon.</p>
+    <section class="page-intro container lb-intro">
+      <div>
+        <p class="eyebrow" id="lb-date">Today's puzzles</p>
+        <h1>Leaderboard</h1>
+        <p>Who solved today's puzzles in the fewest tries? Everyone gets the same puzzles, so it's a fair fight.</p>
+      </div>
+      <p class="lb-reset">Resets in <span class="lb-reset-time" data-countdown>--:--:--</span></p>
     </section>
+
+    <div class="container lb-layout">
+      <section class="card lb-board" aria-labelledby="lb-heading">
+        <h2 class="sr-only" id="lb-heading">Today's rankings</h2>
+
+        <div class="lb-tabs" role="tablist" aria-label="Choose a game">
+          <button class="lb-tab lb-tab--focal" type="button" role="tab" id="tab-focal" data-game="focal" aria-controls="lb-panel" aria-selected="true">Focal</button>
+          <button class="lb-tab lb-tab--contae" type="button" role="tab" id="tab-contae" data-game="contae" aria-controls="lb-panel" aria-selected="false" tabindex="-1">Contae</button>
+          <button class="lb-tab lb-tab--ceangail" type="button" role="tab" id="tab-ceangail" data-game="ceangail" aria-controls="lb-panel" aria-selected="false" tabindex="-1">Ceangail</button>
+        </div>
+
+        <div class="lb-panel" id="lb-panel" role="tabpanel" aria-labelledby="tab-focal">
+          <div class="lb-tools">
+            <p class="lb-measure" id="lb-measure">Ranked by fewest guesses</p>
+            <label class="lb-search">
+              <span class="sr-only">Find a player</span>
+              <input type="search" id="lb-search" placeholder="Find a player" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="lb-head" aria-hidden="true">
+            <span>Rank</span>
+            <span>Player</span>
+            <span>Score</span>
+          </div>
+          <ol class="lb-list" id="lb-list"></ol>
+          <p class="lb-empty" id="lb-empty" hidden>No players match that name.</p>
+        </div>
+      </section>
+
+      <aside class="lb-side">
+        <section class="card lb-you" id="lb-you" aria-live="polite">
+          <p class="eyebrow">Your result</p>
+          <h2 id="lb-you-title">Loading…</h2>
+          <p id="lb-you-text"></p>
+          <a class="btn btn--focal" id="lb-you-link" href="focal.html" hidden>Play Focal</a>
+        </section>
+
+        <section class="card lb-rules">
+          <h2>How ranking works</h2>
+          <ul>
+            <li><strong>Focal:</strong> fewest guesses to find the word.</li>
+            <li><strong>Contae:</strong> fewest guesses to find the county.</li>
+            <li><strong>Ceangail:</strong> fewest mistakes to find all four groups.</li>
+          </ul>
+          <p>Only finished, winning games count. Players on the same score share a place.</p>
+          <p class="lb-note">The other players shown are sample accounts for this prototype.</p>
+        </section>
+      </aside>
+    </div>
   </main>
 
-  <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
     <div class="footer-inner container">
       <span class="logo-text">cúpla ceist</span>
@@ -63,9 +115,9 @@
     </div>
   </footer>
 
-  <!-- Shared scripts: order matters (daily -> stats -> main) -->
   <script src="js/daily.js" defer></script>
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/leaderboard.js" defer></script>
 </body>
 </html>

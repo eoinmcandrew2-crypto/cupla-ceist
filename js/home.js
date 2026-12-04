@@ -1,13 +1,9 @@
-// home.js: fills in the live parts of the home page.
-// Today's puzzle number, each game's status, your Focal stats and the leaderboard.
-
 (async function () {
   const puzzle = getPuzzleNumber();
 
   document.getElementById('today-info').textContent = `Puzzle #${puzzle} · ${formatLongDate()}`;
   startCountdowns();
 
-  // ---------- Game status badges and buttons ----------
   const LABELS = { focal: 'Focal', contae: 'Contae', ceangail: 'Ceangail' };
   GAMES.forEach((game) => {
     const badge = document.querySelector(`[data-status="${game}"]`);
@@ -28,14 +24,12 @@
     }
   });
 
-  // ---------- Focal stats ----------
   const stats = getStats('focal');
   document.getElementById('stat-played').textContent = stats.played;
   document.getElementById('stat-win').textContent = getWinPercent(stats);
   document.getElementById('stat-streak').textContent = getCurrentStreak('focal', puzzle);
   document.getElementById('stat-best').textContent = stats.bestStreak;
 
-  // Guess distribution bars (1 to 6 guesses)
   const distEl = document.getElementById('distribution');
   const counts = [1, 2, 3, 4, 5, 6].map((n) => stats.distribution[n] || 0);
   const biggest = Math.max(1, ...counts);
@@ -55,7 +49,6 @@
     distEl.appendChild(row);
   });
 
-  // ---------- Leaderboard ----------
   const listEl = document.getElementById('leaderboard');
   let players = [];
   try {
@@ -65,7 +58,6 @@
     return;
   }
 
-  // Add the real player if they've solved today's Focal
   if (todayScore) {
     const user = readStore('cf-user', null);
     players.push({ name: user ? `You (${user.username})` : 'You', focal: todayScore, me: true });

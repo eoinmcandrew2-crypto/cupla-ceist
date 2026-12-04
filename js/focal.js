@@ -1,12 +1,8 @@
-// focal.js: Focal, the daily five-letter word game.
-// Guess the word in six tries. Green = right letter, right place.
-// Orange = right letter, wrong place. Grey = not in the word.
-
 (async function () {
   const GAME = 'focal';
   const WORD_LENGTH = 5;
   const MAX_GUESSES = 6;
-  const FLIP_DELAY = 250; // ms between each tile flipping
+  const FLIP_DELAY = 250;
   const WIN_MESSAGES = ['Genius!', 'Deadly!', 'Class!', 'Sound!', 'Grand!', 'Phew!'];
   const EMOJI = { correct: '🟩', present: '🟧', absent: '⬜' };
 
@@ -15,7 +11,6 @@
   const keyboardEl = document.getElementById('keyboard');
   const resultEl = document.getElementById('result');
 
-  // ---------- Load today's word ----------
   let data;
   try {
     data = await loadJSON('data/words.json');
@@ -31,14 +26,10 @@
 
   document.getElementById('puzzle-info').textContent = `#${puzzle} · ${formatShortDate()}`;
 
-  // Restore today's progress, or start fresh
   const state = getDayState(GAME, puzzle) || { puzzle, guesses: [], done: false, won: false };
   let current = '';
-  let busy = false; // true while tiles are flipping
+  let busy = false;
 
-  // ---------- Scoring ----------
-  // Two passes so repeated letters are handled properly:
-  // 1) mark exact matches green, 2) mark orange only from letters still unused.
   function scoreGuess(guess) {
     const result = Array(WORD_LENGTH).fill('absent');
     const leftover = {};
@@ -60,7 +51,6 @@
     return result;
   }
 
-  // ---------- Build the board and keyboard ----------
   const tiles = [];
   for (let row = 0; row < MAX_GUESSES; row++) {
     const rowEl = document.createElement('div');
@@ -96,7 +86,6 @@
     keyboardEl.appendChild(rowEl);
   });
 
-  // Physical keyboard support
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (event.key === 'Enter') { event.preventDefault(); handleKey('ENTER'); }
@@ -104,7 +93,6 @@
     else if (/^[a-z]$/i.test(event.key)) handleKey(event.key.toUpperCase());
   });
 
-  // ---------- Input ----------
   function handleKey(key) {
     if (state.done || busy) return;
     const row = state.guesses.length;
@@ -146,7 +134,6 @@
     revealRow(state.guesses.length - 1, guess, true);
   }
 
-  // ---------- Reveal a row ----------
   function revealRow(row, guess, animate) {
     const result = scoreGuess(guess);
     busy = animate;
@@ -171,7 +158,6 @@
     else finish();
   }
 
-  // Keys keep their best colour: green beats orange beats grey
   const RANK = { absent: 1, present: 2, correct: 3 };
   function updateKey(letter, status) {
     const button = keyButtons[letter];
@@ -182,7 +168,6 @@
     button.classList.add(`key--${status}`);
   }
 
-  // ---------- Game over ----------
   function checkEnd(guess) {
     const won = guess === answer;
     if (won || state.guesses.length === MAX_GUESSES) {
@@ -213,7 +198,6 @@
     copyText(`Cúpla Ceist: Focal #${puzzle} ${score}/${MAX_GUESSES}\n${grid}`, 'Copied to clipboard');
   });
 
-  // ---------- Restore a game in progress ----------
   state.guesses.forEach((guess, row) => revealRow(row, guess, false));
   if (state.done) showResult();
   startCountdowns();

@@ -1,25 +1,16 @@
-/* =========================================================
-   Cúpla Focal: design tokens
-   Every colour, font and size used on the site lives here.
-   Other CSS files should only use these variables.
-   ========================================================= */
-
 :root {
-  /* Colours: base */
-  --color-bg: #FBF8F1;          /* page background (warm cream) */
-  --color-surface: #FFFFFF;     /* cards, header, footer */
-  --color-ink: #1D2433;         /* text, borders, shadows */
-  --color-muted: #4A5163;       /* secondary text */
-  --color-line: #CFC9BA;        /* empty tile borders, dividers */
-  --color-soft: #F3F0E8;        /* light panels */
-  --color-key: #E8E3D6;         /* unused keyboard keys */
+  --color-bg: #FBF8F1;
+  --color-surface: #FFFFFF;
+  --color-ink: #1D2433;
+  --color-muted: #4A5163;
+  --color-line: #CFC9BA;
+  --color-soft: #F3F0E8;
+  --color-key: #E8E3D6;
 
-  /* Colours: game feedback */
-  --color-correct: #1E9E6A;     /* right letter, right place */
-  --color-present: #F4A42C;     /* right letter, wrong place */
-  --color-absent: #7C8594;      /* letter not in the word */
+  --color-correct: #1E9E6A;
+  --color-present: #F4A42C;
+  --color-absent: #7C8594;
 
-  /* Colours: one accent per game */
   --color-focal: #1E9E6A;
   --color-focal-soft: #DDF3E8;
   --color-focal-dark: #146B48;
@@ -29,8 +20,10 @@
   --color-ceangail: #8B5CF6;
   --color-ceangail-soft: #EEE6FD;
   --color-ceangail-dark: #5B32B8;
+  --color-gold: #F4C542;
+  --color-silver: #D5D9E0;
+  --color-bronze: #E0A274;
 
-  /* Typography */
   --font-display: 'Fredoka', system-ui, sans-serif;
   --font-body: 'Nunito', system-ui, sans-serif;
   --text-sm: 0.875rem;
@@ -40,7 +33,6 @@
   --text-2xl: 2rem;
   --text-3xl: 3.25rem;
 
-  /* Spacing scale */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -50,7 +42,6 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* Shape: chunky borders and offset shadows are the brand style */
   --border: 2px solid var(--color-ink);
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -59,6 +50,5 @@
   --shadow: 0 6px 0 var(--color-ink);
   --shadow-sm: 0 4px 0 var(--color-ink);
 
-  /* Layout */
   --max-width: 1180px;
 }

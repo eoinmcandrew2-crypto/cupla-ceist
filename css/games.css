@@ -1,9 +1,3 @@
-/* =========================================================
-   Cúpla Focal: game styles
-   Shared game layout, then Focal, Contae and Ceangail.
-   ========================================================= */
-
-/* ---------- Shared game layout ---------- */
 .game-bar {
   display: flex;
   align-items: center;
@@ -65,7 +59,6 @@
   font-weight: 700;
 }
 
-/* Result panel shown when a game ends */
 .result {
   width: 100%;
   max-width: 440px;
@@ -101,9 +94,6 @@
 
 .shake { animation: shake 0.35s ease; }
 
-/* =========================================================
-   Focal
-   ========================================================= */
 .board {
   display: grid;
   grid-template-rows: repeat(6, 1fr);
@@ -132,7 +122,6 @@
 
 .tile--filled { border-color: var(--color-ink); animation: tile-pop 0.12s ease; }
 
-/* Colour classes are added by focal.js after a guess */
 .tile--correct, .tile--present, .tile--absent {
   border-color: var(--color-ink);
   color: #fff;
@@ -189,9 +178,6 @@
 .key--present { background: var(--color-present); }
 .key--absent { background: var(--color-absent); color: #fff; }
 
-/* =========================================================
-   Contae
-   ========================================================= */
 .county-frame {
   position: relative;
   width: 100%;
@@ -327,9 +313,6 @@
   font-size: var(--text-lg);
 }
 
-/* =========================================================
-   Ceangail
-   ========================================================= */
 .solved-groups {
   width: 100%;
   display: flex;
@@ -348,7 +331,6 @@
 .solved-group h3 { font-size: var(--text-lg); letter-spacing: 1px; }
 .solved-group p { margin: 0; font-weight: 700; }
 
-/* One colour per difficulty level, each with a different lightness */
 .solved-group--0 { background: var(--color-present); }
 .solved-group--1 { background: var(--color-correct); color: #fff; }
 .solved-group--2 { background: var(--color-contae); color: #fff; }
@@ -410,7 +392,6 @@
   gap: var(--space-3);
 }
 
-/* ---------- Small screens ---------- */
 @media (max-width: 480px) {
   .tile { width: 54px; height: 54px; font-size: 1.7rem; }
   .key { height: 52px; font-size: var(--text-base); }

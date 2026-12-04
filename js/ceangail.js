@@ -1,10 +1,7 @@
-// ceangail.js: Ceangail, find the four hidden groups of four.
-// Select four words and submit. Four mistakes and the game is over.
-
 (async function () {
   const GAME = 'ceangail';
   const MAX_MISTAKES = 4;
-  const GROUP_EMOJI = ['🟧', '🟩', '🟦', '🟪']; // matches the group colours
+  const GROUP_EMOJI = ['🟧', '🟩', '🟦', '🟪'];
   const PRAISE = ['Class!', 'Sound!', 'Nice one!', 'Deadly! All four!'];
 
   const main = document.querySelector('.game-main');
@@ -29,7 +26,6 @@
 
   document.getElementById('puzzle-info').textContent = `#${puzzle} · ${formatShortDate()}`;
 
-  // Fisher–Yates shuffle
   function shuffle(list) {
     const copy = [...list];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -42,18 +38,16 @@
   const state = getDayState(GAME, puzzle) || {
     puzzle,
     order: shuffle(allWords),
-    solved: [],     // indexes of solved groups, in the order found
-    attempts: [],   // every submitted guess (used for sharing and "already guessed")
+    solved: [],
+    attempts: [],
     mistakes: 0,
     done: false,
     won: false
   };
   let selected = [];
 
-  // Which group (0–3) a word belongs to
   const groupOf = (word) => groups.findIndex((g) => g.words.includes(word));
 
-  // ---------- Rendering ----------
   function renderSolved(indexes) {
     solvedEl.innerHTML = '';
     indexes.forEach((i) => {
@@ -96,7 +90,6 @@
   }
 
   function render() {
-    // When the game is over, show every group (including ones not found)
     const shown = state.done
       ? [...state.solved, ...groups.map((_, i) => i).filter((i) => !state.solved.includes(i))]
       : state.solved;
@@ -108,7 +101,6 @@
     livesEl.hidden = state.done;
   }
 
-  // ---------- Selecting words ----------
   function toggleWord(word, button) {
     if (state.done) return;
     if (selected.includes(word)) {
@@ -134,7 +126,6 @@
     updateSubmit();
   });
 
-  // ---------- Submitting a guess ----------
   submitBtn.addEventListener('click', () => {
     if (selected.length !== 4 || state.done) return;
 
@@ -144,7 +135,6 @@
     }
     state.attempts.push([...selected]);
 
-    // Count how many of the selected words share each group
     const counts = [0, 0, 0, 0];
     selected.forEach((word) => { counts[groupOf(word)] += 1; });
     const hit = counts.indexOf(4);
@@ -165,7 +155,6 @@
     render();
   });
 
-  // ---------- Game over ----------
   function endGame(won) {
     state.done = true;
     state.won = won;
@@ -188,7 +177,6 @@
     copyText(`Cúpla Ceist: Ceangail #${puzzle}\n${lines.join('\n')}`, 'Copied to clipboard');
   });
 
-  // ---------- Start ----------
   render();
   if (state.done) showResult();
   startCountdowns();

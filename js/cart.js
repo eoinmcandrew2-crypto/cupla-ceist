@@ -1,8 +1,3 @@
-// cart.js: Shopping cart (saved in localStorage).
-// Used on shop.html (product cards) and cart.html (basket + checkout).
-// Needs main.js loaded first for loadJSON, showToast and showLoadError.
-// The cart is stored as { productId: quantity }, e.g. { "mug": 2 }.
-
 const CART_KEY = 'cuplaCeistCart';
 let products = [];
 
@@ -25,8 +20,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   setUpCheckout();
 });
 
-// ---------- Saving and loading ----------
-
 function getCart() {
   try {
     return JSON.parse(localStorage.getItem(CART_KEY)) || {};
@@ -39,7 +32,6 @@ function saveCart(cart) {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   } catch (error) {
-    // Storage blocked (e.g. private browsing): the cart just won't survive a refresh
   }
   updateCartCount();
 }
@@ -50,7 +42,6 @@ function addToCart(id) {
   saveCart(cart);
 }
 
-// amount is +1 or -1. Going below 1 removes the item.
 function changeQuantity(id, amount) {
   const cart = getCart();
   cart[id] = (cart[id] || 0) + amount;
@@ -66,8 +57,6 @@ function removeFromCart(id) {
   renderCart();
 }
 
-// ---------- Helpers ----------
-
 function formatPrice(amount) {
   return `€${amount.toFixed(2)}`;
 }
@@ -76,15 +65,12 @@ function findProduct(id) {
   return products.find((product) => product.id === id);
 }
 
-// Total number of items, shown anywhere there's a [data-cart-count]
 function updateCartCount() {
   const count = Object.values(getCart()).reduce((total, qty) => total + qty, 0);
   document.querySelectorAll('[data-cart-count]').forEach((el) => {
     el.textContent = count;
   });
 }
-
-// ---------- Shop page ----------
 
 function renderShop() {
   const grid = document.querySelector('#product-grid');
@@ -114,8 +100,6 @@ function renderShop() {
     });
   });
 }
-
-// ---------- Cart page ----------
 
 function renderCart() {
   const list = document.querySelector('#cart-items');
@@ -172,9 +156,6 @@ function renderCart() {
   });
 }
 
-// ---------- Checkout ----------
-
-// Shows (or clears, if message is empty) the error under one field
 function setFieldError(id, message) {
   const input = document.getElementById(id);
   document.getElementById(`${id}-error`).textContent = message;
@@ -209,7 +190,6 @@ function setUpCheckout() {
       return;
     }
 
-    // All good: empty the cart and show the thank-you message
     const firstName = document.getElementById('name').value.trim().split(' ')[0];
     summary.hidden = true;
     saveCart({});
