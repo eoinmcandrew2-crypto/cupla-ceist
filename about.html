@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
 <body>
   <header class="site-header">
@@ -41,10 +42,126 @@
   </header>
 
   <main>
-    <section class="page-intro container" id="contact">
+    <section class="page-intro container">
       <h1>About Cúpla Ceist</h1>
-      <p>Who we are and how to get in touch. Coming soon.</p>
+      <p>A few minutes of puzzles a day, with an Irish twist.</p>
     </section>
+
+    <div class="container ab-wrap">
+      <section class="card ab-story" aria-labelledby="ab-story-title">
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2 id="ab-story-title">A couple of questions a day</h2>
+          <p><em>Cúpla ceist</em> means "a couple of questions" in Irish. That's the idea: three short puzzles you can finish over a cup of tea, on the bus or before bed.</p>
+          <p>Word games like Wordle got people playing together every morning. We wanted something that felt like home, so every puzzle has an Irish flavour: Irish words and phrases, the 32 counties, and groups that anyone who grew up here will recognise.</p>
+        </div>
+        <div class="ab-tiles" aria-hidden="true">
+          <span class="mini-tile mini-tile--correct">C</span>
+          <span class="mini-tile mini-tile--present">E</span>
+          <span class="mini-tile mini-tile--correct">I</span>
+          <span class="mini-tile mini-tile--absent">S</span>
+          <span class="mini-tile mini-tile--present">T</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="ab-values-title">
+        <h2 class="ab-heading" id="ab-values-title">What we care about</h2>
+        <div class="grid-3">
+          <article class="card ab-value ab-value--focal">
+            <h3>Quick</h3>
+            <p>All three puzzles take about ten minutes. No ads in the way and no endless levels.</p>
+          </article>
+          <article class="card ab-value ab-value--contae">
+            <h3>Fair</h3>
+            <p>Everyone gets the same puzzles each day, so you can compare results with friends and family.</p>
+          </article>
+          <article class="card ab-value ab-value--ceangail">
+            <h3>Irish</h3>
+            <p>Learn a cúpla focal, brush up on your counties and spot the connections only an Irish person would make.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="ab-team-title">
+        <h2 class="ab-heading" id="ab-team-title">The team</h2>
+        <div class="grid-3">
+          <article class="card ab-person">
+            <span class="ab-avatar ab-avatar--focal" aria-hidden="true">EM</span>
+            <div>
+              <h3>Eoin McAndrew</h3>
+              <p class="ab-role">Team lead</p>
+              <p>Built the three games, the home page, leaderboard, archive, stats, how to play and this page.</p>
+            </div>
+          </article>
+          <article class="card ab-person">
+            <span class="ab-avatar ab-avatar--contae" aria-hidden="true">TL</span>
+            <div>
+              <h3>Thomas Langton</h3>
+              <p class="ab-role">Shop</p>
+              <p>Built the shop, the cart and the checkout.</p>
+            </div>
+          </article>
+          <article class="card ab-person">
+            <span class="ab-avatar ab-avatar--ceangail" aria-hidden="true">NB</span>
+            <div>
+              <h3>Niall Barry</h3>
+              <p class="ab-role">Accounts and blog</p>
+              <p>Built sign up, log in and the blog.</p>
+            </div>
+          </article>
+        </div>
+        <p class="ab-note">Cúpla Ceist is a student prototype made for the Advanced Web Design module at Dublin City University.</p>
+      </section>
+
+      <section class="ab-contact" id="contact" aria-labelledby="ab-contact-title">
+        <div class="ab-contact-text">
+          <p class="eyebrow">Contact</p>
+          <h2 id="ab-contact-title">Get in touch</h2>
+          <p>Spotted a mistake in a puzzle, got an idea for a Ceangail group, or need help with an order? Send us a message.</p>
+          <p class="ab-note">This is a prototype, so messages aren't actually sent anywhere.</p>
+        </div>
+
+        <form class="card ab-form" id="contact-form" novalidate>
+          <div class="ab-field">
+            <label for="contact-name">Your name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
+            <p class="field-error" id="contact-name-error" aria-live="polite"></p>
+          </div>
+          <div class="ab-field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
+            <p class="field-error" id="contact-email-error" aria-live="polite"></p>
+          </div>
+          <div class="ab-field">
+            <label for="contact-topic">What's it about?</label>
+            <select id="contact-topic" name="topic" required aria-describedby="contact-topic-error">
+              <option value="">Choose a topic</option>
+              <option value="puzzle">A problem with a puzzle</option>
+              <option value="idea">A puzzle idea</option>
+              <option value="shop">The shop or an order</option>
+              <option value="account">My account</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="field-error" id="contact-topic-error" aria-live="polite"></p>
+          </div>
+          <div class="ab-field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="5" maxlength="1000" required aria-describedby="contact-message-error contact-count"></textarea>
+            <div class="ab-field-foot">
+              <p class="field-error" id="contact-message-error" aria-live="polite"></p>
+              <p class="ab-count" id="contact-count">0 / 1000</p>
+            </div>
+          </div>
+          <button class="btn btn--dark" type="submit">Send message</button>
+        </form>
+
+        <div class="card ab-sent" id="contact-sent" hidden tabindex="-1">
+          <h3 id="contact-sent-title">Go raibh maith agat!</h3>
+          <p id="contact-sent-text">Thanks for your message.</p>
+          <button class="btn btn--light" type="button" id="contact-again">Send another message</button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -64,5 +181,6 @@
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script src="js/about.js" defer></script>
 </body>
 </html>

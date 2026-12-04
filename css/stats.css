@@ -1,0 +1,83 @@
+.st-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-bottom: var(--space-8);
+}
+
+.st-overview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.st-overview-head h2 { margin: 0; }
+.st-today { margin: 0; font-weight: 800; color: var(--color-present); }
+
+.st-game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+.st-game--focal { border-top: 8px solid var(--color-focal); }
+.st-game--contae { border-top: 8px solid var(--color-contae); }
+.st-game--ceangail { border-top: 8px solid var(--color-ceangail); }
+
+.st-game-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.st-game-head h2 { font-size: var(--text-xl); }
+
+.st-game .stat-number { font-size: 2rem; }
+.st-game .stat-label { color: var(--color-muted); }
+
+.st-dist-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-muted);
+}
+
+.st-game .dist { margin-top: 0; }
+.st-dist-label { width: 12px; text-align: center; }
+.st-game .dist-bar { color: #fff; }
+.st-game--contae .dist-bar--today { background: var(--color-contae); }
+.st-game--ceangail .dist-bar--today { background: var(--color-ceangail); }
+
+.st-empty { margin: 0; font-size: var(--text-sm); color: var(--color-muted); }
+
+.st-game .btn { align-self: flex-start; margin-top: auto; }
+
+.st-reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.st-reset h2 { font-size: var(--text-lg); }
+.st-reset p { margin: var(--space-1) 0 0; color: var(--color-muted); }
+
+.st-confirm { width: 100%; }
+.st-confirm p { color: var(--color-ink); }
+
+.st-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}

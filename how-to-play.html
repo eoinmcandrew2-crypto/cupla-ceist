@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="stylesheet" href="css/how-to-play.css">
 </head>
 <body>
   <header class="site-header">
@@ -43,8 +45,116 @@
   <main>
     <section class="page-intro container">
       <h1>How to play</h1>
-      <p>Rules for Focal, Contae and Ceangail. Coming soon.</p>
+      <p>Three quick puzzles, new every day at midnight. Everyone gets the same puzzles, so you can compare with friends.</p>
+      <nav class="htp-jump" aria-label="Jump to a game">
+        <a class="badge badge--focal" href="#focal">Focal</a>
+        <a class="badge badge--contae" href="#contae">Contae</a>
+        <a class="badge badge--ceangail" href="#ceangail">Ceangail</a>
+        <a class="badge badge--plain" href="#faq">Questions</a>
+      </nav>
     </section>
+
+    <div class="container htp-wrap">
+      <section class="card htp-game htp-game--focal" id="focal" aria-labelledby="focal-title">
+        <div class="htp-text">
+          <p class="eyebrow">Word game</p>
+          <h2 id="focal-title">Focal</h2>
+          <p>Guess the five-letter word in six tries. Every guess must be a real English word.</p>
+          <ul>
+            <li>Type with your keyboard or tap the letters, then press Enter.</li>
+            <li>After each guess, the tiles change colour to show how close you were.</li>
+            <li>At the end, you'll see the word and what it means.</li>
+          </ul>
+          <a class="btn btn--focal" href="focal.html">Play Focal</a>
+        </div>
+        <div class="htp-example" aria-label="Example guess">
+          <p class="htp-example-title">Example guess</p>
+          <div class="htp-tiles" role="img" aria-label="The guess STONE: S green, T grey, O orange, N orange, E grey">
+            <span class="mini-tile mini-tile--correct">S</span>
+            <span class="mini-tile mini-tile--absent">T</span>
+            <span class="mini-tile mini-tile--present">O</span>
+            <span class="mini-tile mini-tile--present">N</span>
+            <span class="mini-tile mini-tile--absent">E</span>
+          </div>
+          <ul class="htp-key">
+            <li><span class="htp-dot htp-dot--correct" aria-hidden="true"></span><span><strong>Green:</strong> right letter, right spot. The word starts with S.</span></li>
+            <li><span class="htp-dot htp-dot--present" aria-hidden="true"></span><span><strong>Orange:</strong> the letter is in the word, but somewhere else. O and N are in it.</span></li>
+            <li><span class="htp-dot htp-dot--absent" aria-hidden="true"></span><span><strong>Grey:</strong> the letter isn't in the word at all. No T or E.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card htp-game htp-game--contae" id="contae" aria-labelledby="contae-title">
+        <div class="htp-text">
+          <p class="eyebrow">Map game</p>
+          <h2 id="contae-title">Contae</h2>
+          <p>Name the county from its outline in six tries. All 32 counties on the island of Ireland are included.</p>
+          <ul>
+            <li>Start typing a county and pick it from the list.</li>
+            <li>Each wrong guess tells you how far away the answer is, which direction to go, and a closeness score.</li>
+            <li>The warmer the colour, the closer you are.</li>
+          </ul>
+          <a class="btn btn--contae" href="contae.html">Play Contae</a>
+        </div>
+        <div class="htp-example" aria-label="Example game where the answer is Wexford">
+          <p class="htp-example-title">Example: the answer is Wexford</p>
+          <ol class="htp-guesses">
+            <li class="guess-row guess-row--filled"><span class="guess-name">Mayo</span><span class="guess-dist">247 km</span><span class="guess-arrow" aria-label="Go south-east">↘</span><span class="guess-pct">46%</span></li>
+            <li class="guess-row guess-row--filled guess-row--warm"><span class="guess-name">Galway</span><span class="guess-dist">178 km</span><span class="guess-arrow" aria-label="Go south-east">↘</span><span class="guess-pct">61%</span></li>
+            <li class="guess-row guess-row--filled guess-row--hot"><span class="guess-name">Kilkenny</span><span class="guess-dist">46 km</span><span class="guess-arrow" aria-label="Go east">→</span><span class="guess-pct">90%</span></li>
+            <li class="guess-row guess-row--filled guess-row--correct"><span class="guess-name">Wexford</span><span class="guess-dist">0 km</span><span class="guess-arrow" aria-label="Correct">✓</span><span class="guess-pct">100%</span></li>
+          </ol>
+          <p class="htp-note">The arrow points from your guess towards the answer.</p>
+        </div>
+      </section>
+
+      <section class="card htp-game htp-game--ceangail" id="ceangail" aria-labelledby="ceangail-title">
+        <div class="htp-text">
+          <p class="eyebrow">Word groups</p>
+          <h2 id="ceangail-title">Ceangail</h2>
+          <p>Sort sixteen words into four groups of four. <em>Ceangail</em> means "connect" in Irish.</p>
+          <ul>
+            <li>Tap four words you think belong together, then press Submit.</li>
+            <li>Each correct group is revealed in its own colour.</li>
+            <li>You can make four mistakes. Watch out for words that seem to fit more than one group.</li>
+            <li>Stuck? Shuffle the words to see them in a new way.</li>
+          </ul>
+          <a class="btn btn--ceangail" href="ceangail.html">Play Ceangail</a>
+        </div>
+        <div class="htp-example" aria-label="Example of a solved group">
+          <p class="htp-example-title">Example of a solved group</p>
+          <div class="solved-group solved-group--2">
+            <h3>IRISH LAKES</h3>
+            <p>CORRIB, DERG, REE, NEAGH</p>
+          </div>
+          <p class="htp-note">Groups can be about anything: places, food, sport, words that go before or after another word, and more.</p>
+        </div>
+      </section>
+
+      <section class="htp-faq" id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Questions</h2>
+        <details>
+          <summary>When do new puzzles come out?</summary>
+          <p>Every day at midnight, Irish time. The countdown on the home page shows how long is left.</p>
+        </details>
+        <details>
+          <summary>How do streaks work?</summary>
+          <p>Win a puzzle on back-to-back days to build a streak. Miss a day or lose, and the streak starts again. The flame in the top bar shows your best current streak.</p>
+        </details>
+        <details>
+          <summary>Where are my results saved?</summary>
+          <p>In this browser, on this device. You can see them on <a href="stats.html">Your stats</a>. Clearing your browser data will reset them.</p>
+        </details>
+        <details>
+          <summary>Can I play past puzzles?</summary>
+          <p>You can see every past answer in the <a href="archive.html">Archive</a>, with the answers hidden until you choose to reveal them.</p>
+        </details>
+        <details>
+          <summary>How do I share my result?</summary>
+          <p>When you finish a puzzle, press Share result. A spoiler-free summary is copied, ready to paste into a message.</p>
+        </details>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">

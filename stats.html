@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stats.css">
 </head>
 <body>
   <header class="site-header">
@@ -43,8 +44,40 @@
   <main>
     <section class="page-intro container">
       <h1>Your stats</h1>
-      <p>Played, win %, streaks and guess charts for all three games. Coming soon.</p>
+      <p>How you're getting on across all three games. Your results are saved in this browser.</p>
     </section>
+
+    <div class="container st-wrap">
+      <section class="stats-panel st-overview" aria-labelledby="st-overview-title">
+        <div class="st-overview-head">
+          <h2 id="st-overview-title">All games</h2>
+          <p class="st-today" id="st-today">Today: 0 of 3 played</p>
+        </div>
+        <div class="stat-row">
+          <div><div class="stat-number" id="st-played">0</div><div class="stat-label">Played</div></div>
+          <div><div class="stat-number" id="st-wins">0</div><div class="stat-label">Wins</div></div>
+          <div><div class="stat-number" id="st-win">0</div><div class="stat-label">Win %</div></div>
+          <div><div class="stat-number stat-number--hot" id="st-best">0</div><div class="stat-label">Best streak</div></div>
+        </div>
+      </section>
+
+      <div class="grid-3 st-games" id="st-games"></div>
+
+      <section class="card st-reset" aria-labelledby="st-reset-title">
+        <div>
+          <h2 id="st-reset-title">Start fresh</h2>
+          <p>Clear your stats and streaks for all three games. Today's puzzles stay as they are.</p>
+        </div>
+        <button class="btn btn--light" type="button" id="st-reset-btn" aria-expanded="false" aria-controls="st-confirm">Reset stats</button>
+        <div class="st-confirm" id="st-confirm" hidden>
+          <p><strong>Are you sure?</strong> This deletes all your stats and streaks and can't be undone.</p>
+          <div class="st-confirm-actions">
+            <button class="btn btn--dark" type="button" id="st-reset-yes">Yes, reset</button>
+            <button class="btn btn--light" type="button" id="st-reset-no">Cancel</button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -64,5 +97,6 @@
   <script src="js/stats.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/auth.js" defer></script>
+  <script src="js/stats-page.js" defer></script>
 </body>
 </html>
